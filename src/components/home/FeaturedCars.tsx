@@ -11,28 +11,58 @@ export function FeaturedCars({ cars }: FeaturedCarsProps) {
   return (
     <section className="section-padding">
       <div className="container-custom">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-20 md:mb-24">
+
+        {/* ── Section header — fully centered, consistent with WhyUs/HowItWorks ── */}
+        <div
+          className="w-full max-w-3xl flex flex-col items-center"
+          style={{ textAlign: "center", margin: "0 auto 5rem auto" }}
+        >
+          {/* Small label */}
           <div className="flex items-center justify-center gap-4 mb-6">
             <div className="divider-red" />
-            <span className="text-red-500 text-sm font-semibold uppercase tracking-widest">
+            <span
+              className="text-red-500 text-sm font-semibold uppercase tracking-widest"
+              style={{ backgroundColor: "transparent" }}
+            >
               Notre Flotte
             </span>
             <div className="divider-red" />
           </div>
+
+          {/* Main heading */}
           <h2
-            className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 leading-tight"
-            style={{ fontFamily: "var(--font-outfit)" }}
+            className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight"
+            style={{
+              fontFamily: "var(--font-outfit)",
+              textAlign: "center",
+              backgroundColor: "transparent",
+              marginBottom: "1.5rem",
+            }}
           >
-            Véhicules <span className="text-red-500">Sélectionnés</span>
+            Véhicules{" "}
+            <span style={{ color: "#ef4444", backgroundColor: "transparent" }}>
+              Sélectionnés
+            </span>
           </h2>
-          <p className="text-white/60 text-lg md:text-xl leading-relaxed mb-10 max-w-2xl mx-auto font-light">
+
+          {/* Subtitle */}
+          <p
+            className="text-white/60 text-lg md:text-xl leading-relaxed font-light max-w-2xl"
+            style={{
+              textAlign: "center",
+              backgroundColor: "transparent",
+              marginBottom: "2.5rem",
+            }}
+          >
             Découvrez nos meilleurs véhicules disponibles à Oujda et Tanger.
           </p>
-          <div className="flex justify-center">
+
+          {/* CTA Button — with bottom margin for breathing room before cards */}
+          <div style={{ marginBottom: "0" }}>
             <Link
               href="/voitures"
               className="btn-outline-red"
+              style={{ backgroundColor: "transparent" }}
             >
               Voir toute la flotte
               <ArrowRight size={16} />
@@ -40,9 +70,12 @@ export function FeaturedCars({ cars }: FeaturedCarsProps) {
           </div>
         </div>
 
-        {/* Grid */}
+        {/* ── Cars Grid — with top margin for clear separation from button ── */}
         {cars.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mx-auto w-full"
+            style={{ marginTop: "3rem" }}
+          >
             {cars.map((car) => (
               <CarCard key={car.id} car={car as any} />
             ))}
@@ -52,6 +85,7 @@ export function FeaturedCars({ cars }: FeaturedCarsProps) {
             <p>Aucun véhicule disponible pour le moment.</p>
           </div>
         )}
+
       </div>
     </section>
   );
