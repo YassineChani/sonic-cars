@@ -9,7 +9,6 @@ const locations = [
     email: "oujda@soniccars.ma",
     hours: "08:00 - 20:00 (7j/7)",
     description: "Service en centre-ville et livraison disponible à l'Aéroport Oujda Angads.",
-    image: "https://images.unsplash.com/photo-1541888946425-d0fbb186a5b7?q=80&w=800&auto=format&fit=crop",
   },
   {
     city: "Tanger",
@@ -18,7 +17,6 @@ const locations = [
     email: "tanger@soniccars.ma",
     hours: "08:00 - 20:00 (7j/7)",
     description: "Service côte & centre-ville, livraison disponible à l'Aéroport Tanger Ibn Battouta.",
-    image: "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?q=80&w=800&auto=format&fit=crop",
   },
 ];
 
@@ -26,8 +24,12 @@ export function LocationsSection() {
   return (
     <section className="section-padding bg-zinc-950 border-t border-b border-white/5">
       <div className="container-custom">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-20 md:mb-24">
+
+        {/* ── Section header — fully centered ── */}
+        <div
+          className="w-full max-w-3xl flex flex-col items-center"
+          style={{ textAlign: "center", margin: "0 auto 5rem auto" }}
+        >
           <div className="flex items-center justify-center gap-4 mb-6">
             <div className="divider-red" />
             <span className="text-red-500 text-sm font-semibold uppercase tracking-widest">
@@ -35,26 +37,33 @@ export function LocationsSection() {
             </span>
             <div className="divider-red" />
           </div>
+
           <h2
             className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-8 leading-tight"
-            style={{ fontFamily: "var(--font-outfit)" }}
+            style={{ fontFamily: "var(--font-outfit)", textAlign: "center" }}
           >
             Nos Agences au <span className="text-red-500">Maroc</span>
           </h2>
-          <p className="text-white/60 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto font-light">
+
+          <p
+            className="text-white/60 text-lg md:text-xl leading-relaxed max-w-2xl font-light"
+            style={{ textAlign: "center" }}
+          >
             Retrouvez-nous dans nos agences principales à Oujda et Tanger.
           </p>
         </div>
 
-        {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+        {/* ── Cards grid — centered, consistent gap ── */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mx-auto w-full">
           {locations.map((loc) => (
             <div
               key={loc.city}
               className="card-dark group overflow-hidden flex flex-col justify-between"
             >
-              <div className="p-10">
-                <div className="flex items-center justify-between mb-4">
+              {/* Card body — consistent 2.5rem padding */}
+              <div style={{ padding: "2.5rem" }}>
+                {/* Header row */}
+                <div className="flex items-center justify-between mb-6">
                   <span className="text-red-500 font-semibold text-xs tracking-widest uppercase">
                     Agence Principale
                   </span>
@@ -64,17 +73,21 @@ export function LocationsSection() {
                   </div>
                 </div>
 
+                {/* City name */}
                 <h3
                   className="text-3xl font-black text-white mb-3"
                   style={{ fontFamily: "var(--font-outfit)" }}
                 >
                   {loc.city}
                 </h3>
-                <p className="text-white/50 text-sm leading-relaxed mb-6">
+
+                {/* Description */}
+                <p className="text-white/50 text-sm leading-relaxed mb-8">
                   {loc.description}
                 </p>
 
-                <div className="space-y-3 mb-8">
+                {/* Contact info */}
+                <div className="space-y-4">
                   <div className="flex items-start gap-3 text-white/70 text-sm">
                     <MapPin size={18} className="text-red-500 mt-0.5 shrink-0" />
                     <span>{loc.address}</span>
@@ -90,7 +103,8 @@ export function LocationsSection() {
                 </div>
               </div>
 
-              <div className="p-8 bg-white/5 border-t border-white/5 flex items-center justify-between">
+              {/* Card footer — actions */}
+              <div className="px-10 py-6 bg-white/5 border-t border-white/5 flex items-center justify-between">
                 <Link
                   href={`/voitures?city=${loc.city.toLowerCase()}`}
                   className="text-white font-medium text-sm hover:text-red-400 flex items-center gap-2 transition-colors"
@@ -108,6 +122,7 @@ export function LocationsSection() {
             </div>
           ))}
         </div>
+
       </div>
     </section>
   );
