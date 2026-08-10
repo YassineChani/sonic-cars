@@ -65,7 +65,7 @@ export function WhyUs() {
             <div className="divider-red" />
           </div>
           <h2
-            className="text-4xl md:text-5xl font-black text-white mb-6"
+            className="text-4xl md:text-5xl font-black text-white mb-6 text-center"
             style={{ fontFamily: "var(--font-outfit)" }}
           >
             Pourquoi Choisir{" "}
