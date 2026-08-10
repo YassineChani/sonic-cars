@@ -45,7 +45,7 @@ export function AdminSettingsClient({ initialSettings }: { initialSettings: Reco
         <p className="text-white/40 text-sm mt-1">Configuration générale et coordonnées de contact</p>
       </div>
 
-      <form onSubmit={handleSave} className="glass border border-white/10 rounded-2xl p-6 md:p-8 space-y-6">
+      <form onSubmit={handleSave} className="glass border border-white/10 rounded-[24px] p-8 md:p-10 md:p-8 space-y-6">
         <div>
           <label className="block text-white/50 text-xs uppercase tracking-wider mb-2 flex items-center gap-2">
             <MessageCircle size={16} className="text-green-500" />

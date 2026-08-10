@@ -169,7 +169,7 @@ export function AdminCarsClient({ initialCars, locations }: AdminCarsClientProps
       </div>
 
       {/* Search Bar */}
-      <div className="glass border border-white/10 rounded-2xl p-4">
+      <div className="glass border border-white/10 rounded-[24px] p-6">
         <div className="relative">
           <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" />
           <input
@@ -183,23 +183,23 @@ export function AdminCarsClient({ initialCars, locations }: AdminCarsClientProps
       </div>
 
       {/* Cars Table */}
-      <div className="glass border border-white/10 rounded-2xl overflow-hidden">
+      <div className="glass border border-white/10 rounded-[24px] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm text-white/80">
             <thead className="bg-white/5 text-white/40 text-xs uppercase border-b border-white/10">
               <tr>
-                <th className="p-4">Véhicule</th>
-                <th className="p-4">Ville</th>
-                <th className="p-4">Prix/j</th>
-                <th className="p-4">Caractéristiques</th>
-                <th className="p-4">Statut</th>
-                <th className="p-4 text-right">Actions</th>
+                <th className="py-5 px-6">Véhicule</th>
+                <th className="py-5 px-6">Ville</th>
+                <th className="py-5 px-6">Prix/j</th>
+                <th className="py-5 px-6">Caractéristiques</th>
+                <th className="py-5 px-6">Statut</th>
+                <th className="py-5 px-6 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
               {filteredCars.map((car) => (
                 <tr key={car.id} className="hover:bg-white/5 transition-colors">
-                  <td className="p-4">
+                  <td className="py-5 px-6">
                     <div className="flex items-center gap-3">
                       <div className="relative w-14 h-10 rounded-lg overflow-hidden bg-white/5 shrink-0">
                         <Image
@@ -217,19 +217,19 @@ export function AdminCarsClient({ initialCars, locations }: AdminCarsClientProps
                       </div>
                     </div>
                   </td>
-                  <td className="p-4">
+                  <td className="py-5 px-6">
                     <div className="flex items-center gap-1.5 text-xs text-white/70">
                       <MapPin size={14} className="text-red-500" />
                       {car.location.name}
                     </div>
                   </td>
-                  <td className="p-4 font-mono font-bold text-red-400">
+                  <td className="py-5 px-6 font-mono" font-bold text-red-400">
                     {Number(car.dailyPrice)} MAD
                   </td>
-                  <td className="p-4 text-xs text-white/60">
+                  <td className="py-5 px-6 text-xs" text-white/60">
                     {car.transmission} · {car.fuelType} · {car.seats}p
                   </td>
-                  <td className="p-4">
+                  <td className="py-5 px-6">
                     <span
                       className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
                         car.availability
@@ -240,7 +240,7 @@ export function AdminCarsClient({ initialCars, locations }: AdminCarsClientProps
                       {car.availability ? "Disponible" : "Indisponible"}
                     </span>
                   </td>
-                  <td className="p-4 text-right space-x-2">
+                  <td className="py-5 px-6 text-right space-x-2">
                     <button
                       onClick={() => openEditModal(car)}
                       className="p-2 inline-block text-white/60 hover:text-white rounded-lg hover:bg-white/10"

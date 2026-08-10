@@ -163,7 +163,7 @@ export default async function AdminDashboardPage() {
       </div>
 
       {/* Recent Bookings */}
-      <div className="glass border border-white/10 rounded-2xl p-6 md:p-8 space-y-6">
+      <div className="glass border border-white/10 rounded-[24px] p-8 md:p-10 space-y-8">
         <div className="flex justify-between items-center">
           <div>
             <h2 className="text-xl font-bold text-white" style={{ fontFamily: "var(--font-outfit)" }}>
@@ -185,31 +185,31 @@ export default async function AdminDashboardPage() {
             <table className="w-full text-left text-sm text-white/80">
               <thead className="bg-white/5 text-white/40 text-xs uppercase border-b border-white/10">
                 <tr>
-                  <th className="p-4">Réf</th>
-                  <th className="p-4">Client</th>
-                  <th className="p-4">Véhicule</th>
-                  <th className="p-4">Période</th>
-                  <th className="p-4">Statut</th>
-                  <th className="p-4 text-right">Action</th>
+                  <th className="py-5 px-6">Réf</th>
+                  <th className="py-5 px-6">Client</th>
+                  <th className="py-5 px-6">Véhicule</th>
+                  <th className="py-5 px-6">Période</th>
+                  <th className="py-5 px-6">Statut</th>
+                  <th className="py-5 px-6 text-right">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
                 {stats.recentBookings.map((b: any) => (
                   <tr key={b.id} className="hover:bg-white/5 transition-colors">
-                    <td className="p-4 font-mono font-bold text-red-400">{b.bookingRef}</td>
-                    <td className="p-4">
+                    <td className="py-5 px-6 font-mono font-bold text-red-400">{b.bookingRef}</td>
+                    <td className="py-5 px-6">
                       <div className="font-semibold text-white">{b.fullName}</div>
-                      <div className="text-white/40 text-xs mt-0.5">{b.phone}</div>
+                      <div className="text-white/40 text-xs mt-1">{b.phone}</div>
                     </td>
-                    <td className="p-4">
+                    <td className="py-5 px-6">
                       {b.car.brand} {b.car.model}
                     </td>
-                    <td className="p-4 text-xs">
+                    <td className="py-5 px-6 text-xs">
                       {stats.formatDate(b.pickupDate)} → {stats.formatDate(b.returnDate)}
                     </td>
-                    <td className="p-4">
+                    <td className="py-5 px-6">
                       <span
-                        className={`px-3 py-1.5 rounded-full text-xs font-semibold ${
+                        className={`px-4 py-2 rounded-full text-xs font-semibold ${
                           b.status === "PENDING"
                             ? "bg-amber-500/10 border border-amber-500/20 text-amber-400"
                             : b.status === "CONFIRMED"
@@ -220,7 +220,7 @@ export default async function AdminDashboardPage() {
                         {b.status === "PENDING" ? "En attente" : b.status === "CONFIRMED" ? "Confirmé" : b.status}
                       </span>
                     </td>
-                    <td className="p-4 text-right">
+                    <td className="py-5 px-6 text-right">
                       <Link
                         href="/admin/bookings"
                         className="p-2 inline-block text-white/50 hover:text-white rounded-lg hover:bg-white/10 transition-all"

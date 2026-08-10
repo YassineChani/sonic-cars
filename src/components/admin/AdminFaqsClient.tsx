@@ -89,7 +89,7 @@ export function AdminFaqsClient({ initialFaqs }: { initialFaqs: any[] }) {
 
       <div className="space-y-4">
         {faqs.map((f) => (
-          <div key={f.id} className="glass border border-white/10 rounded-2xl p-6 flex justify-between items-start">
+          <div key={f.id} className="glass border border-white/10 rounded-[24px] p-8 md:p-10 flex justify-between items-start">
             <div className="space-y-2 max-w-3xl">
               <h3 className="text-white font-bold text-base flex items-center gap-2">
                 <span className="text-red-500 font-mono">#{f.order}</span>

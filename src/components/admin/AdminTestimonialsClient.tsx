@@ -92,7 +92,7 @@ export function AdminTestimonialsClient({ initialTestimonials }: { initialTestim
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {items.map((t) => (
-          <div key={t.id} className="glass border border-white/10 rounded-2xl p-6 space-y-4">
+          <div key={t.id} className="glass border border-white/10 rounded-[24px] p-8 md:p-10 space-y-4">
             <div className="flex justify-between items-start">
               <div>
                 <h3 className="text-white font-bold">{t.name}</h3>
