@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Plus, Edit, Trash2, MapPin, Search, Check, X } from "lucide-react";
+import { Plus, Edit, Trash2, MapPin, Search, Check, X, Image as ImageIcon } from "lucide-react";
 import { toast } from "@/components/ui/Toaster";
 import { CarWithDetails } from "@/types";
 import { Location } from "@prisma/client";
@@ -76,6 +76,35 @@ export function AdminCarsClient({ initialCars, locations }: AdminCarsClientProps
     setIsModalOpen(true);
   }
 
+  const [uploadingImage, setUploadingImage] = useState(false);
+
+  async function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploadingImage(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      // No carId or type needed here, we just want the URL back to put in the form
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Erreur de téléchargement");
+
+      setMainImage(data.url);
+      toast("Image téléchargée avec succès", "success");
+    } catch (err: any) {
+      toast(err.message || "Erreur de téléchargement", "error");
+    } finally {
+      setUploadingImage(false);
+    }
+  }
+
   async function handleDelete(id: string) {
     if (!confirm("Voulez-vous vraiment supprimer ce véhicule ?")) return;
 
@@ -94,7 +123,15 @@ export function AdminCarsClient({ initialCars, locations }: AdminCarsClientProps
     e.preventDefault();
     setLoading(true);
 
+    const generatedTitle = `${brand} ${model}`;
+    const generatedSlug = generatedTitle
+      .toLowerCase()
+      .replace(/\s+/g, '-')
+      .replace(/[^a-z0-9-]/g, '') + `-${year}-${Math.floor(Math.random() * 1000)}`;
+
     const payload = {
+      title: generatedTitle,
+      slug: generatedSlug,
       brand,
       model,
       year: Number(year),
@@ -223,10 +260,10 @@ export function AdminCarsClient({ initialCars, locations }: AdminCarsClientProps
                       {car.location.name}
                     </div>
                   </td>
-                  <td className="py-5 px-6 font-mono" font-bold text-red-400">
+                  <td className="py-5 px-6 font-mono font-bold text-red-400">
                     {Number(car.dailyPrice)} MAD
                   </td>
-                  <td className="py-5 px-6 text-xs" text-white/60">
+                  <td className="py-5 px-6 text-xs text-white/60">
                     {car.transmission} · {car.fuelType} · {car.seats}p
                   </td>
                   <td className="py-5 px-6">
@@ -377,15 +414,51 @@ export function AdminCarsClient({ initialCars, locations }: AdminCarsClientProps
                 </div>
               </div>
 
-              <div>
-                <label className="block text-white/50 text-xs uppercase tracking-wider mb-1">URL de l'image principale</label>
-                <input
-                  type="text"
-                  placeholder="/images/clio.jpg ou https://..."
-                  value={mainImage}
-                  onChange={(e) => setMainImage(e.target.value)}
-                  className="input-dark text-sm py-2"
-                />
+              <div className="space-y-3">
+                <label className="block text-white/50 text-xs uppercase tracking-wider mb-1">Image principale</label>
+                
+                <div className="flex items-start gap-4">
+                  {mainImage ? (
+                    <div className="relative w-32 h-24 rounded-lg overflow-hidden border border-white/10 group">
+                      <Image src={mainImage} alt="Preview" fill className="object-cover" />
+                      <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <button
+                          type="button"
+                          onClick={() => setMainImage("")}
+                          className="text-white hover:text-red-400 p-2"
+                        >
+                          <Trash2 size={16} />
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="w-32 h-24 rounded-lg border-2 border-dashed border-white/20 flex flex-col items-center justify-center text-white/40 bg-white/5">
+                      <ImageIcon size={24} className="mb-1 opacity-50" />
+                      <span className="text-[10px] uppercase">Aucune</span>
+                    </div>
+                  )}
+
+                  <div className="flex-1">
+                    <div className="relative">
+                      <input
+                        type="file"
+                        accept="image/jpeg, image/png, image/webp"
+                        onChange={handleFileUpload}
+                        disabled={uploadingImage}
+                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                      />
+                      <div className={`input-dark text-sm py-2 flex items-center justify-center gap-2 ${uploadingImage ? 'opacity-50' : 'hover:border-red-500/50'}`}>
+                        {uploadingImage ? (
+                          <span className="animate-spin rounded-full h-4 w-4 border-2 border-white/50 border-t-white" />
+                        ) : (
+                          <Plus size={16} className="text-red-400" />
+                        )}
+                        <span>{uploadingImage ? 'Téléchargement...' : 'Choisir une image'}</span>
+                      </div>
+                    </div>
+                    <p className="text-white/30 text-xs mt-2">JPG, PNG ou WebP. Max 10MB.</p>
+                  </div>
+                </div>
               </div>
 
               <div>

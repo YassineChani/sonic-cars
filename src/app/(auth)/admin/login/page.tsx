@@ -83,7 +83,8 @@ export default function AdminLoginPage() {
                   placeholder="admin@soniccars.ma"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="input-dark pl-10 text-sm"
+                  className="input-dark text-sm"
+                  style={{ paddingLeft: '44px' }}
                   required
                 />
               </div>
@@ -100,7 +101,8 @@ export default function AdminLoginPage() {
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="input-dark pl-10 text-sm"
+                  className="input-dark text-sm"
+                  style={{ paddingLeft: '44px' }}
                   required
                 />
               </div>
