@@ -55,8 +55,13 @@ export function WhyUs() {
   return (
     <section className="section-padding bg-zinc-950">
       <div className="container-custom">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-20">
+
+        {/* ── Step 1 : Section header — fully centered ── */}
+        <div
+          style={{ textAlign: "center", margin: "0 auto" }}
+          className="w-full max-w-3xl mb-20 flex flex-col items-center"
+        >
+          {/* Small label with red dividers */}
           <div className="flex items-center justify-center gap-3 mb-6">
             <div className="divider-red" />
             <span className="text-red-500 text-sm font-semibold uppercase tracking-widest">
@@ -64,52 +69,69 @@ export function WhyUs() {
             </span>
             <div className="divider-red" />
           </div>
+
+          {/* Main heading */}
           <h2
-            className="text-4xl md:text-5xl font-black text-white mb-6 text-center"
-            style={{ fontFamily: "var(--font-outfit)" }}
+            className="text-4xl md:text-5xl font-black text-white mb-6"
+            style={{ fontFamily: "var(--font-outfit)", textAlign: "center" }}
           >
             Pourquoi Choisir{" "}
             <span className="text-red-500">SONIC CARS</span>
           </h2>
-          <p className="text-white/50 text-lg leading-relaxed max-w-xl mx-auto">
+
+          {/* Sub-paragraph */}
+          <p
+            className="text-white/50 text-lg leading-relaxed max-w-xl"
+            style={{ textAlign: "center" }}
+          >
             Des avantages pensés pour vous offrir la meilleure expérience de location possible.
           </p>
         </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* ── Step 2 : Cards grid — centered, equal gaps ── */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mx-auto w-full">
           {reasons.map((reason, i) => {
             const Icon = reason.icon;
             return (
+              /* ── Steps 3 & 4 : Consistent, generous card padding ── */
               <div
                 key={i}
-                className={`relative group p-8 rounded-2xl border ${reason.border} ${reason.bg} hover:border-opacity-50 transition-all duration-300 hover:-translate-y-1 cursor-default`}
+                className={`relative group rounded-2xl border ${reason.border} ${reason.bg} hover:border-opacity-50 transition-all duration-300 hover:-translate-y-1 cursor-default`}
+                style={{ padding: "2rem" /* 32 px on all four sides */ }}
               >
-                {/* Icon */}
+                {/* Icon badge — with proper breathing room from card edges */}
                 <div
-                  className={`w-12 h-12 rounded-xl ${reason.bg} border ${reason.border} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}
+                  className={`w-14 h-14 rounded-xl ${reason.bg} border ${reason.border} flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}
+                  style={{ marginBottom: "1.5rem" /* 24 px gap to title */ }}
                 >
-                  <Icon size={22} className={reason.color} />
+                  <Icon size={24} className={reason.color} />
                 </div>
 
+                {/* Card title */}
                 <h3
-                  className="text-white font-bold text-lg mb-3"
-                  style={{ fontFamily: "var(--font-outfit)" }}
+                  className="text-white font-bold text-lg"
+                  style={{ fontFamily: "var(--font-outfit)", marginBottom: "0.75rem" }}
                 >
                   {reason.title}
                 </h3>
+
+                {/* Card description */}
                 <p className="text-white/50 text-sm leading-relaxed">
                   {reason.description}
                 </p>
 
-                {/* Decorative number */}
-                <div className="absolute top-4 right-5 text-white/5 text-5xl font-black" style={{ fontFamily: "var(--font-outfit)" }}>
+                {/* Decorative number (top-right, purely visual) */}
+                <div
+                  className="absolute top-5 right-6 text-white/5 text-5xl font-black select-none"
+                  style={{ fontFamily: "var(--font-outfit)" }}
+                >
                   {String(i + 1).padStart(2, "0")}
                 </div>
               </div>
             );
           })}
         </div>
+
       </div>
     </section>
   );
